@@ -1,3 +1,0 @@
-# Long-lived browser & CDN caching for optimized book covers
-/covers/*
-  Cache-Control: public, max-age=31536000, immutable

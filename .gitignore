@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+tsconfig.tsbuildinfo
+
+# Raw uncompressed cover images
+raw-covers/
+
+# Local env & OS files
+.env
+.env.local
+.env.*.local
+.DS_Store
+Thumbs.db
