@@ -137,7 +137,12 @@ export function CollectionSection({
                 className={`pill ${effectiveFilter === cat.id ? 'active' : ''}`}
                 onClick={() => onSelectFilter(cat.id)}
               >
-                {cat.name}
+                <span
+                  className="pill-cat-dot"
+                  style={{ backgroundColor: cat.accentColor }}
+                  aria-hidden="true"
+                />
+                <span>{cat.name}</span>
               </button>
             ))}
           </div>
@@ -167,6 +172,7 @@ export function CollectionSection({
                 category={categoriesById.get(book.categoryId)}
                 currency={currency}
                 eager={idx < 4}
+                index={idx}
                 onSelect={onSelectBook}
               />
             ))}

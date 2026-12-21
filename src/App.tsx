@@ -103,6 +103,11 @@ export function App() {
     [catalog.books]
   );
 
+  const floatingBooks = useMemo(() => {
+    const featured = publishedBooks.filter((b) => b.featured);
+    return featured.length >= 4 ? featured.slice(0, 4) : publishedBooks.slice(0, 4);
+  }, [publishedBooks]);
+
   return (
     <div className="app-root">
       <Header
@@ -114,7 +119,7 @@ export function App() {
 
       {mode === 'store' ? (
         <main>
-          <Hero />
+          <Hero floatingBooks={floatingBooks} onSelectBook={setSelectedBook} />
           <CollectionSection
             books={publishedBooks}
             categories={sortedCategories}
