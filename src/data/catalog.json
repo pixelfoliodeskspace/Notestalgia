@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "settings": {
+    "currency": "INR",
+    "storeName": "notestalgia."
+  },
+  "categories": [
+    {
+      "id": "cat-ebooks",
+      "name": "General Ebooks",
+      "slug": "general-ebooks",
+      "description": "Thoughtful essays, short reads, and timeless digital companions.",
+      "accentColor": "#F3EDE2",
+      "displayOrder": 1
+    },
+    {
+      "id": "cat-colouring",
+      "name": "Colouring Books",
+      "slug": "colouring-books",
+      "description": "Unhurried linework designed for quiet afternoons with pencil or ink.",
+      "accentColor": "#DCE5DA",
+      "displayOrder": 2
+    },
+    {
+      "id": "cat-journals",
+      "name": "Journals & Planners",
+      "slug": "journals-and-planners",
+      "description": "Undated pages for reflection, gentle routines, and collected notes.",
+      "accentColor": "#DFC79A",
+      "displayOrder": 3
+    },
+    {
+      "id": "cat-storybooks",
+      "name": "Storybooks",
+      "slug": "storybooks",
+      "description": "Warm illustrated tales made to be read aloud or revisited alone.",
+      "accentColor": "#CFDCE2",
+      "displayOrder": 4
+    },
+    {
+      "id": "cat-drawing",
+      "name": "Drawing Books",
+      "slug": "drawing-books",
+      "description": "Sketch prompts and observation guides for curious hands.",
+      "accentColor": "#EBD7CF",
+      "displayOrder": 5
+    },
+    {
+      "id": "cat-activity",
+      "name": "Activity Books",
+      "slug": "activity-books",
+      "description": "Screen-free puzzles, trails, and rainy-day explorations for young minds.",
+      "accentColor": "#F2E6C8",
+      "displayOrder": 6
+    },
+    {
+      "id": "cat-worksheets",
+      "name": "Educational Worksheets",
+      "slug": "educational-worksheets",
+      "description": "Calm, clutter-free printables for foundational numbers and letters.",
+      "accentColor": "#E3DDE8",
+      "displayOrder": 7
+    },
+    {
+      "id": "cat-printables",
+      "name": "Creative Printables",
+      "slug": "creative-printables",
+      "description": "Paper ephemera, tags, collage sheets, and desk stationery to print at home.",
+      "accentColor": "#ECE4D6",
+      "displayOrder": 8
+    }
+  ],
+  "books": [
+    {
+      "id": "book-slow-mornings",
+      "title": "Slow Mornings",
+      "subtitle": "Notes on rest, paper & quiet living",
+      "description": "An unhurried digital essay collection celebrating the quiet first hour of the day. Across twelve illustrated chapters, Slow Mornings explores analog rituals, handwritten lists, gentle attention, and the small domestic comforts that soften modern life. Delivered as a crisp, reflow-friendly PDF edition formatted for tablets, laptops, and print.",
+      "coverImage": "/covers/slow-mornings-800.webp",
+      "coverThumb": "/covers/slow-mornings-400.webp",
+      "coverColor": "#F3EDE2",
+      "categoryId": "cat-ebooks",
+      "price": 249,
+      "superProfileUrl": "https://superprofile.bio/vp/slow-mornings",
+      "featured": true,
+      "status": "published",
+      "displayOrder": 1
+    },
+    {
+      "id": "book-garden-of-lines",
+      "title": "Garden of Lines",
+      "subtitle": "A botanical colouring book for calm afternoons",
+      "description": "Thirty-six hand-drawn botanical plates featuring wild poppies, pressed ferns, forest mushrooms, and quiet conservatory windows. Designed with generous margins and crisp monochrome ink outlines so you can print individual sheets on your favourite cotton or drawing paper whenever you need an hour off-screen.",
+      "coverImage": "/covers/garden-of-lines-800.webp",
+      "coverThumb": "/covers/garden-of-lines-400.webp",
+      "coverColor": "#DCE5DA",
+      "categoryId": "cat-colouring",
+      "price": 199,
+      "superProfileUrl": "https://superprofile.bio/vp/garden-of-lines",
+      "featured": true,
+      "status": "published",
+      "displayOrder": 2
+    },
+    {
+      "id": "book-undated-year",
+      "title": "The Undated Year",
+      "subtitle": "A mindful journal & flexible weekly planner",
+      "description": "Begin on any Monday of any season without a wasted page. Includes twelve monthly rhythm spreads, fifty-two spacious weekly plans, seasonal reflection prompts, reading logs, and dot-grid note sheets. Hyperlinked for iPad note-taking apps and cleanly proportioned for A4 and US Letter home printing.",
+      "coverImage": "/covers/the-undated-year-800.webp",
+      "coverThumb": "/covers/the-undated-year-400.webp",
+      "coverColor": "#DFC79A",
+      "categoryId": "cat-journals",
+      "price": 299,
+      "superProfileUrl": "https://superprofile.bio/vp/the-undated-year",
+      "featured": true,
+      "status": "published",
+      "displayOrder": 3
+    },
+    {
+      "id": "book-cloud-bakery",
+      "title": "Cloud Bakery",
+      "subtitle": "An illustrated bedtime story",
+      "description": "High above the rooftops, where the wind smells faintly of cinnamon and rain, sits a tiny bakery perched upon a drifting cloud. Follow Milo the night-owl baker as he folds starlight into warm brioche for sleepless towns below. A nostalgic 28-page picture book crafted for shared bedtime reading on screen or printed at home.",
+      "coverImage": "/covers/cloud-bakery-800.webp",
+      "coverThumb": "/covers/cloud-bakery-400.webp",
+      "coverColor": "#CFDCE2",
+      "categoryId": "cat-storybooks",
+      "price": 179,
+      "superProfileUrl": "https://superprofile.bio/vp/cloud-bakery",
+      "featured": false,
+      "status": "published",
+      "displayOrder": 4
+    },
+    {
+      "id": "book-sketchbook-studies",
+      "title": "Sketchbook Studies",
+      "subtitle": "50 everyday drawing prompts",
+      "description": "A gentle invitation to notice what is already on your table. Fifty bite-sized observational prompts guide beginners and returning sketchers through light, contour, negative space, and playful imperfection using nothing more than a single pencil or fineliner.",
+      "coverImage": "/covers/sketchbook-studies-800.webp",
+      "coverThumb": "/covers/sketchbook-studies-400.webp",
+      "coverColor": "#EBD7CF",
+      "categoryId": "cat-drawing",
+      "price": 229,
+      "superProfileUrl": "https://superprofile.bio/vp/sketchbook-studies",
+      "featured": false,
+      "status": "published",
+      "displayOrder": 5
+    },
+    {
+      "id": "book-rainy-day-atlas",
+      "title": "Rainy Day Atlas",
+      "subtitle": "Curious puzzles & activities for young explorers",
+      "description": "Packed with map mazes, spot-the-difference villages, constellation connect-the-dots, shadow matching, and tiny paper folding quests. Thoughtfully illustrated in soft, eye-friendly tones to spark hours of screen-free curiosity during long afternoons and journeys.",
+      "coverImage": "/covers/rainy-day-atlas-800.webp",
+      "coverThumb": "/covers/rainy-day-atlas-400.webp",
+      "coverColor": "#F2E6C8",
+      "categoryId": "cat-activity",
+      "price": 189,
+      "superProfileUrl": "https://superprofile.bio/vp/rainy-day-atlas",
+      "featured": false,
+      "status": "published",
+      "displayOrder": 6
+    },
+    {
+      "id": "book-number-and-form",
+      "title": "Number & Form",
+      "subtitle": "Early learning printable worksheets",
+      "description": "A calm, clutter-free set of 40 printable practice sheets introducing counting, pattern recognition, gentle tracing, and geometric shapes for ages 3–6. Designed with generous whitespace and clear visual rhythm so learning feels unhurried and tactile.",
+      "coverImage": "/covers/number-and-form-800.webp",
+      "coverThumb": "/covers/number-and-form-400.webp",
+      "coverColor": "#E3DDE8",
+      "categoryId": "cat-worksheets",
+      "price": 149,
+      "superProfileUrl": "https://superprofile.bio/vp/number-and-form",
+      "featured": false,
+      "status": "published",
+      "displayOrder": 7
+    },
+    {
+      "id": "book-paper-ephemera",
+      "title": "Paper Ephemera",
+      "subtitle": "Printable labels, botanical tags & collage sheets",
+      "description": "Fourteen high-resolution printable sheets curated for junk journaling, snail mail, gift wrapping, and scrapbook pages. Includes vintage-inspired postage frames, library cards, parcel labels, pressed-flower strips, and muted colour-block notes ready to cut and paste.",
+      "coverImage": "/covers/paper-ephemera-800.webp",
+      "coverThumb": "/covers/paper-ephemera-400.webp",
+      "coverColor": "#ECE4D6",
+      "categoryId": "cat-printables",
+      "price": 159,
+      "superProfileUrl": "https://superprofile.bio/vp/paper-ephemera",
+      "featured": false,
+      "status": "published",
+      "displayOrder": 8
+    },
+    {
+      "id": "book-field-notes-on-collecting",
+      "title": "On Keeping Small Things: Field Notes for Collectors of Ticket Stubs, Pressed Leaves & Quiet Moments",
+      "subtitle": "An illustrated miscellany on memory & archive",
+      "description": "A playful test of long editorial titles — and a sincere ode to shoeboxes filled with cinema stubs, postcard corners, and handwritten recipes. Printed as a crisp downloadable zine featuring archival templates you can slip into your own notebooks.",
+      "coverImage": "/covers/quiet-moments-800.webp",
+      "coverThumb": "/covers/quiet-moments-400.webp",
+      "coverColor": "#D4DFDC",
+      "categoryId": "cat-ebooks",
+      "price": 199,
+      "superProfileUrl": "https://superprofile.bio/vp/on-keeping-small-things",
+      "featured": false,
+      "status": "published",
+      "displayOrder": 9
+    }
+  ]
+}
