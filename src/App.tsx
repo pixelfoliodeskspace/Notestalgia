@@ -1,16 +1,20 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import type { Book, CatalogData, Category } from './lib/types';
-import { loadCatalog, resetCatalog, saveCatalog } from './lib/storage';
+import { getSeedCatalog, loadCatalog, resetCatalog, saveCatalog } from './lib/storage';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { CollectionSection } from './components/CollectionSection';
 import { Footer } from './components/Footer';
 import { BookDetailModal } from './components/BookDetailModal';
 
-// Lazy-load the Admin Studio so regular shoppers never download its code.
-const AdminStudio = lazy(() =>
-  import('./components/AdminStudio').then((mod) => ({ default: mod.AdminStudio }))
-);
+const IS_LOCAL_DEV = import.meta.env.DEV;
+
+// Studio is completely excluded from production builds (only available via `npm run dev`).
+const AdminStudio = IS_LOCAL_DEV
+  ? lazy(() =>
+      import('./components/AdminStudio').then((mod) => ({ default: mod.AdminStudio }))
+    )
+  : null;
 
 interface ToastState {
   message: string;
@@ -18,9 +22,11 @@ interface ToastState {
 }
 
 export function App() {
-  const [catalog, setCatalog] = useState<CatalogData>(() => loadCatalog());
+  const [catalog, setCatalog] = useState<CatalogData>(() =>
+    IS_LOCAL_DEV ? loadCatalog() : getSeedCatalog()
+  );
   const [mode, setMode] = useState<'store' | 'admin'>(() =>
-    window.location.hash === '#admin' ? 'admin' : 'store'
+    IS_LOCAL_DEV && window.location.hash === '#admin' ? 'admin' : 'store'
   );
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
@@ -28,6 +34,7 @@ export function App() {
   const [toast, setToast] = useState<ToastState | null>(null);
 
   useEffect(() => {
+    if (!IS_LOCAL_DEV) return;
     const onHashChange = () => {
       setMode(window.location.hash === '#admin' ? 'admin' : 'store');
     };
@@ -66,13 +73,14 @@ export function App() {
 
   const openStore = useCallback(() => {
     setMode('store');
-    if (window.location.hash === '#admin') {
+    if (IS_LOCAL_DEV && window.location.hash === '#admin') {
       history.replaceState(null, '', window.location.pathname + window.location.search);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const openAdmin = useCallback(() => {
+    if (!IS_LOCAL_DEV) return;
     setSelectedBook(null);
     setMode('admin');
     window.location.hash = 'admin';
@@ -117,7 +125,16 @@ export function App() {
         onOpenStore={openStore}
       />
 
-      {mode === 'store' ? (
+      {mode === 'admin' && AdminStudio ? (
+        <Suspense fallback={<div className="admin-loading">Loading Studio…</div>}>
+          <AdminStudio
+            catalog={catalog}
+            onUpdateCatalog={handleUpdateCatalog}
+            onResetCatalog={handleResetCatalog}
+            onShowToast={showToast}
+          />
+        </Suspense>
+      ) : (
         <main>
           <Hero floatingBooks={floatingBooks} onSelectBook={setSelectedBook} />
           <CollectionSection
@@ -131,18 +148,9 @@ export function App() {
             onSelectBook={setSelectedBook}
           />
         </main>
-      ) : (
-        <Suspense fallback={<div className="admin-loading">Loading Studio…</div>}>
-          <AdminStudio
-            catalog={catalog}
-            onUpdateCatalog={handleUpdateCatalog}
-            onResetCatalog={handleResetCatalog}
-            onShowToast={showToast}
-          />
-        </Suspense>
       )}
 
-      <Footer onOpenAdmin={openAdmin} />
+      <Footer onOpenAdmin={IS_LOCAL_DEV ? openAdmin : undefined} />
 
       <BookDetailModal
         book={selectedBook}

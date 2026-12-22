@@ -1,5 +1,5 @@
 interface FooterProps {
-  onOpenAdmin: () => void;
+  onOpenAdmin?: () => void;
 }
 
 export function Footer({ onOpenAdmin }: FooterProps) {
@@ -15,9 +15,11 @@ export function Footer({ onOpenAdmin }: FooterProps) {
 
         <div className="footer-right">
           <span>© 2026 Notestalgia. All rights reserved.</span>
-          <button type="button" className="footer-link-btn" onClick={onOpenAdmin}>
-            Studio
-          </button>
+          {onOpenAdmin && (
+            <button type="button" className="footer-link-btn" onClick={onOpenAdmin}>
+              Studio
+            </button>
+          )}
         </div>
       </div>
     </footer>
